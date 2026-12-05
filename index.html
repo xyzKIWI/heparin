@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="依高醫 ICU protocol 計算 ACS、VTE/PE 的 heparin pump 流速調整建議。">
-<title>Heparin dose 調整計算</title>
+<title>Heparin 劑量調整｜急診臨床小工具</title>
+<meta name="theme-color" content="#16395b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316395b'/%3E%3Ctext x='16' y='22' font-size='12' font-weight='700' text-anchor='middle' fill='%2338bdf8' font-family='sans-serif'%3EHep%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     --navy:#16395b; --navy2:#1e4d77; --teal:#0e7490; --teal-dark:#0b6077;
@@ -15,9 +17,10 @@
   *{box-sizing:border-box;}
   body{margin:0; background:var(--bg); color:var(--ink); line-height:1.55; font-size:16px;
     font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC","Segoe UI",sans-serif;}
-  header{background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff; padding:28px 20px 24px; text-align:center;}
-  header h1{font-size:clamp(1.45rem,5vw,1.9rem); margin:0 0 5px; font-weight:750; letter-spacing:.01em;}
-  header .sub{color:#d8e9f6; font-size:.92rem;}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff; padding:6px 16px 16px;}
+  .hdr-inner{max-width:688px; margin:0 auto; text-align:left;}
+  header h1{font-size:1.5rem; line-height:1.35; margin:0; font-weight:700; color:#fff;}
+  header .sub{margin:4px 0 0; color:#cfe3f4; font-size:.9rem;}
   .wrap{max-width:720px; margin:0 auto; padding:18px 16px 34px;}
   .concentration{display:flex; align-items:center; justify-content:center; gap:8px; margin:0 0 14px;
     padding:10px 14px; border-radius:9px; background:var(--teal-l); color:var(--teal-dark); font-weight:700; font-size:.92rem;}
@@ -81,8 +84,10 @@
   a{color:var(--teal-dark);}
   .disc{margin:14px 0 0; padding:12px 15px; font-size:.78rem; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:10px;}
   .disc b{color:#475569;}
-  .back{display:inline-flex; align-items:center; min-height:44px; margin:-12px 0 4px; color:#93c5fd; text-decoration:none; font-size:.88rem;}
-  .back:hover{color:#fff; text-decoration:underline;}
+  .back{display:inline-flex; align-items:center; min-height:44px; color:#bae6fd; text-decoration:none; font-size:.875rem;}
+  .back:hover{text-decoration:underline;}
+  .back:focus-visible{outline:2px solid #7dd3fc; outline-offset:2px; border-radius:4px;}
+  @media(max-width:680px){ header h1{font-size:1.25rem;} }
   [hidden]{display:none !important;}
   .tabs{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:0 0 14px; padding:4px; background:#e8eef3; border-radius:11px;}
   .tab{min-height:44px; border:0; border-radius:8px; background:transparent; color:var(--muted); font:inherit; font-weight:750; font-size:.9rem; line-height:1.3; cursor:pointer;}
@@ -93,6 +98,7 @@
   .warnings .rate-warning{display:block;}
   #lmwh-summary{text-transform:none; letter-spacing:.02em;}
   @media(max-width:620px){
+    header{padding-left:12px; padding-right:12px;} /* 頁首左緣對齊 .wrap */
     .wrap{padding:14px 12px 28px;}
     .panel{padding:17px 15px;}
     .grid{grid-template-columns:1fr; gap:0;}
@@ -105,11 +111,11 @@
 </style>
 </head>
 <body>
-<header>
-  <a class="back" id="back-home" href="../">← 回急診臨床小工具</a>
+<header><div class="hdr-inner">
+  <a class="back" id="back-home" href="../">← 急診臨床小工具</a>
   <h1>Heparin dose 調整</h1>
   <div class="sub">高醫 ICU protocol｜ACS・VTE / PE｜Enoxaparin</div>
-</header>
+</div></header>
 
 <main class="wrap">
   <div class="tabs" role="tablist" aria-label="計算項目">
